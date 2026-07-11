@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050505;
+  --color-surface: #121212;
+  --color-accent: #FFC107;
+  --color-vip: #00A3FF;
+  --color-text-main: #FFFFFF;
+  --color-text-dim: #888888;
+  --color-danger: #FF4444;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Animated Borders Keyframes */
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 4px var(--glow-color)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 12px var(--glow-color)); }
+}
+
+@keyframes fire-flicker {
+  0%, 100% { transform: scale(1); filter: hue-rotate(0deg) brightness(1); }
+  50% { transform: scale(1.02); filter: hue-rotate(8deg) brightness(1.2); }
+}
+
+@keyframes cosmic-dust {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes rainbow-flow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes aurora-shimmer {
+  0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 4px rgba(0, 255, 135, 0.4)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 10px rgba(0, 255, 135, 0.8)); }
+}
+
+/* 1. Neon Cyber (霓虹科技) */
+.border-neon {
+  --glow-color: #00f0ff;
+  position: relative;
+  background: linear-gradient(135deg, #00f0ff, #ff007f);
+  background-size: 200% 200%;
+  animation: cosmic-dust 3s linear infinite, pulse-glow 2s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* 2. Hell Fire (地獄烈火) */
+.border-fire {
+  --glow-color: #ff3c00;
+  position: relative;
+  background: linear-gradient(0deg, #ff3c00, #ff9000, #ffea00);
+  background-size: 100% 300%;
+  animation: cosmic-dust 2s ease infinite, fire-flicker 1s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(255, 60, 0, 0.5);
+}
+
+/* 3. Cosmic Nebula (極光星河) */
+.border-cosmic {
+  --glow-color: #bf55ec;
+  position: relative;
+  background: linear-gradient(45deg, #bf55ec, #8112eb, #3d0099, #ff007f);
+  background-size: 300% 300%;
+  animation: cosmic-dust 4s ease infinite, pulse-glow 3s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(191, 85, 236, 0.5);
+}
+
+/* 4. Rainbow Wave (彩虹炫光) */
+.border-rainbow {
+  position: relative;
+  background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+  background-size: 300% 100%;
+  animation: cosmic-dust 2.5s linear infinite, rainbow-flow 4s linear infinite;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+/* 5. Royal Aurora (皇家金河) */
+.border-aurora {
+  --glow-color: #00ff87;
+  position: relative;
+  background: linear-gradient(225deg, #00ff87, #60efff, #ffd700);
+  background-size: 200% 200%;
+  animation: cosmic-dust 3.5s ease-in-out infinite, aurora-shimmer 3s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(0, 255, 135, 0.5);
+}
+
+/* Ensure inner avatar remains round and fits */
+.vip-avatar-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 3.5px; /* padding width of border */
+  transition: all 0.3s ease;
+}
+.vip-avatar-inner {
+  border-radius: 50%;
+  background: #000;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: block;
+}
+
